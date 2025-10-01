@@ -1,0 +1,16 @@
+.icono_carrito {
+    width: 38px;
+    display: flex;
+    align-items: center;
+}
+
+.carrito {
+    display: flex;
+    align-items: center;
+    padding: 2px;
+}
+
+.numero_carrito {
+    font-size: 30px;
+    color: white;
+}
