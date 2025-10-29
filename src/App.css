@@ -9,3 +9,12 @@
   width: 35vw;
   align-content: center;
 }
+
+.my-card {
+  width: 15vw;
+  display: flex;
+}
+
+.display {
+  display: flex;
+}
