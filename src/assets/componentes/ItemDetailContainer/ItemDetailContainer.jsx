@@ -1,22 +1,30 @@
 import { useEffect, useState } from "react";
-import getProductos from "../data/productos";
 import ItemDetail from "../ItemDetail/ItemDetail";
 import { useParams } from "react-router-dom";
+import {doc, getDoc} from "firebase/firestore"
+import db from "../../../db/db.js"
 
 const ItemDetailContainer = () => {
-  const [product, setProduct] = useState(null);
+  const [product, setProduct] = useState({});
   const { id } = useParams();
 
-  useEffect(() => {
-    getProductos().then((data) => {
-      const dataProduct = data.find((product) => product.id === parseInt(id));
-      setProduct(dataProduct);
-    });
-  }, [id]);
 
-  if (!product) {
-    return <p>Cargando producto...</p>;
+  const getProduct = async() => {
+    try {
+      const productRef = doc(db, "productos", id)
+      const dataDb = await getDoc(productRef)
+      const data = {id: dataDb.id, ...dataDb.data()}
+      setProduct(data)
+    }
+    catch(error) {
+      console.log(error)
+    }
+
   }
+
+  useEffect(()=> {
+    getProduct()
+  }, [])
 
   return (
     <div>
